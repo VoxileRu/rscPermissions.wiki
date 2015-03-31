@@ -1,0 +1,17 @@
+|=Colors|=Templates|=Styles|=Templates
+|§0|{_BL}, {BLACK}|§l|{_B}, {BOLD}
+|§1|{_DB}, {DARKBLUE}|§m|{_S}, {STRIKED}
+|§2|{_DG}, {DARKGREEN}|§n|{_U}, {UNDERLINED}
+|§3|{_DC}, {DARKCYAN}, {DARKAQUA}|§o|{_I}, {ITALIC}
+|§4|{_DR}, {DARKRED}|§r|{_R}, {RESET}
+|§5|{_DP}, {DARKPURPLE}
+|§6|{_BR}, {BROWN}, {GOLD}|=Special|=Templates
+|§7|{_LS}, {SILVER}, {GRAY}, {LIGHTGRAY}|New line (\n)|{_NL}
+|§8|{_DS}, {DARKSILVER}, {DARKGRAY}
+|§9|{_LB}, {BLUE}, {LIGHTBLUE}
+|§a|{_LG}, {GREEN}, {LIGHTGREEN}
+|§b|{_LC}, {CYAN}, {LIGHTCYAN}, {AQUA}, {LIGHTAQUA}
+|§c|{_LR}, {RED}, {LIGHTRED}
+|§d|{_LP}, {PURPLE}, {LIGHTPURPLE}, {PINK}, {MAGENTA}
+|§e|{_YL}, {YELLOW}
+|§f|{_WH}, {WHITE}
