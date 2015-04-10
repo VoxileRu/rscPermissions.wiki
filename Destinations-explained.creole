@@ -1,5 +1,3 @@
-# Destinations explained (old)
-
 Since **serverId**, **world** and **region** are imploded together into single dabatase column value it should be explained how the values can be entered.
 Each destination consists of three optional parameters: [region:][world|*][@serverId]. This table describes possible variants of filling it:
 
