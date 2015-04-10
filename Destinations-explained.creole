@@ -1,0 +1,20 @@
+# Destinations explained (old)
+
+Since **serverId**, **world** and **region** are imploded together into single dabatase column value it should be explained how the values can be entered.
+Each destination consists of three optional parameters: [region:][world|*][@serverId]. This table describes possible variants of filling it:
+
+|=value|=meaning|=example|
+|empty string or *****|Everywere|*|
+|**world**|On any server in worlds with specific name|world_nether|
+||On any server in all world ending with //_the_end//|*_the_end|
+|**world@serverId**|In specific world on specific server|world_nether@roleplay|
+|***@serverId** or **@serverId**|In any world on specific server|*@creative|
+|**region:world**|In named regions in specific worlds|city:world|
+||In regions started with //plot_// in world //world//|plot_*:world|
+|**region:*** or **region:**|Just in this region in any server/world|portals:*|
+|**region:*@serverId** or **region:@serverId**|Specific region names in specific server, any world|pvp_area:*@battle|
+|**region:world@serverId**|Obviously in this region in this world and on this server|myregion:myworld@myserver|
+
+Since beta version **v0.8.5b** parsing rules has changed. At the first, the destination is parsed by regular expression "**(?:((?:\w|\*|\?)*):)?((?:\w|\*|\?)*)?(?:@((?:\w|\*|\?)*))?**" into three groups (regionId, world, serverId). As you can see each group is optional and can consist of laterals and symbols **?** and *****. During permission tree resolution question mark means placeholder for ineritance group instantiator. If a player isn't inheriting any group with instantiator, question mark will be present as a text and possibly block current database row! Asterisk is a wildcard that allows zero or more length symbol sequence in destination part.
+
+It should be noted that due to optimizations destination's part **serverId** is tested only on fetching table into local cache so only wildcard processing is possible for it (no **?** processing).
