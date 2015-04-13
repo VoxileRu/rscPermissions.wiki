@@ -4,7 +4,8 @@ settings:
   default-group: Default
   # Should default group be applied for players that explicitly have other group?
   always-inherit-default-group: true
-  # Should permission * be treated as server operator status. Plugin will set and remove OPs automatically.
+  # Should permission * be treated as server operator status.
+  # Plugin will set and remove OPs automatically.
   treat-asterisk-as-op: true
   # How often should plugin reload database contents into local cache.
   auto-reload-delay-sec: 900
