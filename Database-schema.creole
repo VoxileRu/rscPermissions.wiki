@@ -1,16 +1,16 @@
 Table **entities**:
 ```SQL
 CREATE TABLE IF NOT EXISTS `{DATABASE}`.`{PREFIX}entities` (
-	// `id` is needed only for DB consistency and when plugin edits DB itself.
+	/* `id` is needed only for DB consistency and when plugin edits DB itself. */
 	`id`          INT(10) UNSIGNED NOT NULL AUTO_INCREMENT,
-	// `entity` can be player's name/uuid/[ip in future] or group's name.
+	/* `entity` can be player's name/uuid/[ip in future] or group's name. */
 	`entity`      VARCHAR(64)      NOT NULL,
-	// When `type` is 0 then `entity` means group, 1 for player.
+	/* When `type` is 0 then `entity` means group, 1 for player. */
 	`entity_type` TINYINT(1)       NOT NULL,
-	// Prefix and suffix for mentioned entity.
+	/* Prefix and suffix for mentioned entity. */
 	`prefix`      VARCHAR(48)               DEFAULT NULL,
 	`suffix`      VARCHAR(48)               DEFAULT NULL,
-	// When `lifetime` expires plugin will delete current record from DB.
+	/* When `lifetime` expires plugin will delete current record from DB. */
 	`lifetime`    TIMESTAMP            NULL DEFAULT NULL,
 	PRIMARY KEY (`id`),
 	UNIQUE KEY `id_UNIQUE` (`id`),
@@ -20,19 +20,19 @@ CREATE TABLE IF NOT EXISTS `{DATABASE}`.`{PREFIX}entities` (
 Table **permissions**:
 ```SQL
 CREATE TABLE IF NOT EXISTS `{DATABASE}`.`{PREFIX}permissions` (
-	// `id` is needed only for DB consistency and when plugin edits DB itself.
+	/* `id` is needed only for DB consistency and when plugin edits DB itself. */
 	`id`           INT(10) UNSIGNED NOT NULL AUTO_INCREMENT,
-	// `entity` can be player's name/uuid/[ip in future] or group's name.
+	/* `entity` can be player's name/uuid/[ip in future] or group's name. */
 	`entity`       VARCHAR(64)      NOT NULL,
-	// When `type` is 0 then `entity` means group, 1 for player.
+	/* When `type` is 0 then `entity` means group, 1 for player. */
 	`entity_type`  TINYINT(1)       NOT NULL,
-	// Permission node which should be applied to the mentioned entity.
+	/* Permission node which should be applied to the mentioned entity. */
 	`permission`   VARCHAR(255)     NOT NULL,
-	// Give or withdraw this permission node?
+	/* Give or withdraw this permission node? */
 	`value`        BIT(1)           NOT NULL DEFAULT b'1',
-	// Where this record should be applicable? Read more about destinations.
+	/* Where this record should be applicable? Read more about destinations. */
 	`destination`  VARCHAR(255)     NOT NULL DEFAULT '',
-	// This record will be applied for the end player only if his xp level equal to or greater then `expirience`.
+	/* This record will be applied for the end player only if his xp level equal to or greater then `expirience`. */
 	`expirience`   SMALLINT(6)      NOT NULL DEFAULT 0,
 	// When `lifetime` expires plugin will delete current record from DB.
 	`lifetime`     TIMESTAMP            NULL DEFAULT NULL,
@@ -44,21 +44,21 @@ CREATE TABLE IF NOT EXISTS `{DATABASE}`.`{PREFIX}permissions` (
 Table **inheritance**:
 ```SQL
 CREATE TABLE IF NOT EXISTS `{DATABASE}`.`{PREFIX}inheritance` (
-	// `id` is needed only for DB consistency and when plugin edits DB itself.
+	/* `id` is needed only for DB consistency and when plugin edits DB itself. */
 	`id`                   INT(10) UNSIGNED NOT NULL AUTO_INCREMENT,
-	// `entity` can be player's name/uuid/[ip in future] or group's name.
+	/* `entity` can be player's name/uuid/[ip in future] or group's name. */
 	`entity`               VARCHAR(64)      NOT NULL,
-	// `parent` field contains the name of parent group.
+	/* `parent` field contains the name of parent group. */
 	`parent`               VARCHAR(64)      NOT NULL,
-	// When `type` is 0 then `entity` means group, 1 for player.
+	/* When `type` is 0 then `entity` means group, 1 for player. */
 	`inheritance_type`     TINYINT(1)       NOT NULL,
-	// For the entity parents are inherited firstly in `priority` ASC order, then by `parent` ASC.
+	/* For the entity parents are inherited firstly in `priority` ASC order, then by `parent` ASC. */
 	`inheritance_priority` SMALLINT(6)      NOT NULL DEFAULT '20',
-	// Where this record should be applicable? Read more about destinations.
+	/* Where this record should be applicable? Read more about destinations. */
 	`destination`          VARCHAR(255)     NOT NULL DEFAULT '',
-	// This record will be applied for the end player only if his xp level equal to or greater then `expirience`.
+	/* This record will be applied for the end player only if his xp level equal to or greater then `expirience`. */
 	`expirience`           SMALLINT(6)      NOT NULL DEFAULT 0,
-	// When `lifetime` expires plugin will delete current record from DB.
+	/* When `lifetime` expires plugin will delete current record from DB. */
 	`lifetime`             TIMESTAMP            NULL DEFAULT NULL,
 	PRIMARY KEY (`id`, `entity`),
 	UNIQUE KEY `id_UNIQUE` (`id`),
