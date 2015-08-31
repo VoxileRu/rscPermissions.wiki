@@ -34,7 +34,7 @@ CREATE TABLE IF NOT EXISTS `{DATABASE}`.`{PREFIX}permissions` (
 	`destination`  VARCHAR(255)     NOT NULL DEFAULT '',
 	/* This record will be applied for the end player only if his xp level equal to or greater then `expirience`. */
 	`expirience`   SMALLINT(6)      NOT NULL DEFAULT 0,
-	/* When `lifetime` expires plugin will delete current record from DB.
+	/* When `lifetime` expires plugin will delete current record from DB. */
 	`lifetime`     TIMESTAMP            NULL DEFAULT NULL,
 	PRIMARY KEY (`id`),
 	UNIQUE KEY `id_UNIQUE` (`id`),
