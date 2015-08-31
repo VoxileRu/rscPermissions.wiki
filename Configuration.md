@@ -1,33 +1,64 @@
 ```Yaml
 settings:
-  # Default group for players not in database
+  # We have english and russian languages out of the box.
+  language: russian
+  # Default group for players not in database (prototyping like 'Group.Instance' is allowed)
   default-group: Default
   # Should default group be applied for players that explicitly have other group?
   always-inherit-default-group: true
-  # Should permission * be treated as server operator status.
+  # Should group with empty prefix(suffix) inherit concatenation of parent prefixes(suffixes)?
+  groups-inherit-parent-prefixes: true
+  # Should the permission '*' be treated as server operator status?
   # Plugin will set and remove OPs automatically.
   treat-asterisk-as-op: true
   # How often should plugin reload database contents into local cache.
   auto-reload-delay-sec: 900
   # How ofter should plugin check if player have moved between different regions.
   region-finder-thread-granularity-msec: 1000
-  integration:
-    # Use WorldGuard (6+) as region provider?
-    worldguard: true
-    # Use Residence as region provider?
-    residence: true
-  use-metrics: true
+  # Please provide MySQL connection details
   connection:
     database: localhost:3306/minecraft
     username: user1
     password: pass1
     prefixes: rscp_
+  # Optional integration with plugins which can provide region(area) names for us.
+  integration:
+    # Use WorldGuard (v6+) as region provider?
+    worldguard: true
+    # Use Residence (v3+) as region provider?
+    residence: true
+  # Send statistics?
+  use-metrics: true
+  # Named limits for entering server when there few slots are free.
+  # Non-positive values are skipped.
   slot-limits:
     administrators: 5
     premium: 25
+  # Currently enabled maintenance mode (empty means disabled)
   maintenance-mode: ''
-  # We have english and russian out of the box.
-  language: russian
+  # Customizable texts for maintenance modes
+  maintenances:
+    # Maintenance mode caption (default is used when specified caption cannot be found)
+    default:
+      ping-motd:   '{_LR}Maintenance mode'
+      kick-online: '{_LR}Sorry! Server is going into maintenance mode.'
+      block-join:  '{_LR}You are not allowed to enter when maintenance is on.'
 internal:
-  version: 3
+  version: 4
 ```
+
+
+  # Опциональная интеграция с другими плагинами
+  integration:
+    # Использовать ли WorldGuard как источник регионов?
+    # Поддерживается версия 6 и более новые
+    worldguard: true
+    # Использовать ли Residence как источник регионов?
+    residence: true
+  # Включить сбор метрики
+  use-metrics: true
+  # Список именованных лимитов на число свободных слотов
+  slot-limits:
+    administrators: 5
+    premium: 25
+  # Текущий режим обслуживания
