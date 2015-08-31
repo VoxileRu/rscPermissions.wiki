@@ -46,19 +46,3 @@ settings:
 internal:
   version: 4
 ```
-
-
-  # Опциональная интеграция с другими плагинами
-  integration:
-    # Использовать ли WorldGuard как источник регионов?
-    # Поддерживается версия 6 и более новые
-    worldguard: true
-    # Использовать ли Residence как источник регионов?
-    residence: true
-  # Включить сбор метрики
-  use-metrics: true
-  # Список именованных лимитов на число свободных слотов
-  slot-limits:
-    administrators: 5
-    premium: 25
-  # Текущий режим обслуживания
